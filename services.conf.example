@@ -1,0 +1,10 @@
+# 服务注册表模板
+# 复制到 ~/.config/tunnel/services.conf 并按需修改
+# 格式: 服务名=端口号
+
+# 示例服务
+# hermes=9119
+# jupyter=8888
+# devserver=3000
+# grafana=3001
+# code-server=8443

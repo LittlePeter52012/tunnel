@@ -1,0 +1,5 @@
+*.pid
+*.log
+tunnel.conf
+services.conf
+.DS_Store

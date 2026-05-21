@@ -1,0 +1,22 @@
+# 配置文件模板
+# 复制到 ~/.config/tunnel/tunnel.conf 并按需修改
+
+# ──────────────────────────────────────────────
+# SSH 连接配置
+# ──────────────────────────────────────────────
+# 局域网 SSH Host（对应 ~/.ssh/config 中的 Host 名称）
+LAN_HOST=your-lan-host
+
+# 外网 SSH Host（对应 ~/.ssh/config 中的 Host 名称）
+REMOTE_HOST=your-remote-host
+
+# 局域网检测地址（通常是 mDNS 地址，如 hostname.local）
+LAN_PROBE=your-host.local
+
+# ──────────────────────────────────────────────
+# AI 诊断配置（可选）
+# ──────────────────────────────────────────────
+# 支持 Google Gemini API
+# 获取免费 API Key: https://aistudio.google.com/apikey
+# AI_API_KEY=your-api-key-here
+# AI_MODEL=gemini-2.5-flash
