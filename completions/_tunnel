@@ -1,0 +1,75 @@
+#compdef tunnel
+
+# tunnel - Zsh completion script
+# https://github.com/LittlePeter52012/tunnel
+
+_tunnel_services() {
+    local conf="${HOME}/.config/tunnel/services.conf"
+    [[ -f "$conf" ]] || return
+    local -a services
+    services=(${(f)"$(grep -v '^#' "$conf" | grep '=' | cut -d'=' -f1 | tr -d '[:space:]')"})
+    _describe 'service' services
+}
+
+_tunnel_active_tunnels() {
+    local pid_dir="${HOME}/.config/tunnel/pids"
+    [[ -d "$pid_dir" ]] || return
+    local -a tunnels
+    for f in "$pid_dir"/*.pid(N); do
+        local port=$(basename "$f" .pid)
+        tunnels+=("$port")
+    done
+    _describe 'tunnel' tunnels
+}
+
+_tunnel() {
+    local -a commands=(
+        'start:Forward ports in background (daemon mode)'
+        'stop:Stop background tunnels'
+        'restart:Restart a background tunnel'
+        'scan:Discover remote listening ports'
+        'add:Register a new service alias'
+        'remove:Remove a service alias'
+        'list:List registered services'
+        'status:Show active tunnels'
+        'kill:Close tunnels'
+        'diagnose:AI-powered connection diagnostics'
+        'config:Open configuration file'
+        'version:Show version'
+        'help:Show help message'
+    )
+
+    if (( CURRENT == 2 )); then
+        _alternative \
+            'commands:command:_describe "command" commands' \
+            'services:service:_tunnel_services'
+        return
+    fi
+
+    case "${words[2]}" in
+        start|restart)
+            _tunnel_services
+            ;;
+        stop|kill)
+            _alternative \
+                'tunnels:active tunnel:_tunnel_active_tunnels' \
+                'services:service:_tunnel_services' \
+                'special:special:(all)'
+            ;;
+        add)
+            if (( CURRENT == 3 )); then
+                _message 'service name'
+            elif (( CURRENT == 4 )); then
+                _message 'port number'
+            fi
+            ;;
+        remove|rm|del)
+            _tunnel_services
+            ;;
+        diagnose|diag|doctor)
+            _tunnel_services
+            ;;
+    esac
+}
+
+_tunnel "$@"
