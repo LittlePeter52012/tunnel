@@ -23,19 +23,14 @@
 
 ## 快速开始
 
-### 通过 Homebrew 安装
-
-```bash
-brew tap LittlePeter52012/tap
-brew install tunnel
-```
-
-### 手动安装
+### 安装
 
 ```bash
 git clone https://github.com/LittlePeter52012/tunnel.git
 cd tunnel && ./install.sh
 ```
+
+以后更新：在同一目录运行 `git pull && ./install.sh`。
 
 ### 初始配置
 

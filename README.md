@@ -23,19 +23,14 @@ You have a remote server. You need to access services running on it (dashboards,
 
 ## Quick Start
 
-### Install via Homebrew
-
-```bash
-brew tap LittlePeter52012/tap
-brew install tunnel
-```
-
-### Install manually
+### Install
 
 ```bash
 git clone https://github.com/LittlePeter52012/tunnel.git
 cd tunnel && ./install.sh
 ```
+
+To update later, run `git pull && ./install.sh` in the same folder.
 
 ### Configure
 

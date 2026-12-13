@@ -41,7 +41,7 @@ if [[ ! " ${fpath[*]} " =~ " ${COMPLETIONS_DIR} " ]]; then
 fi
 
 echo ""
-echo "✅ tunnel v$(${INSTALL_DIR}/tunnel version | cut -d' ' -f2) installed!"
+echo "✅ tunnel $(${INSTALL_DIR}/tunnel version | cut -d' ' -f2) installed!"
 echo ""
 echo "Next steps:"
 echo "  1. Run 'tunnel config' to set up your SSH hosts"
