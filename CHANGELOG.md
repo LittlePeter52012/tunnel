@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-13
+
+### Added
+- **Keychain support**: on macOS, AI diagnostics read the API key from the Keychain item `tunnel-ai-api-key` when neither `TUNNEL_AI_KEY` nor `AI_API_KEY` is set, so the key does not have to sit in `tunnel.conf`.
+
+### Security
+- The Gemini and OpenAI API keys are passed to curl through stdin as a header instead of on the command line, so other local users cannot read them from the process list. Gemini now uses the `x-goog-api-key` header rather than a `?key=` URL parameter.
+
 ## [2.0.0] - 2026-05-23
 
 ### Added

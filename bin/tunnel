@@ -18,7 +18,7 @@ set -euo pipefail
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Version
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-VERSION="2.0.0"
+VERSION="2.1.0"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Configuration
@@ -127,6 +127,13 @@ CONF
     [[ -n "${TUNNEL_REMOTE_HOST:-}" ]]   && REMOTE_HOST="$TUNNEL_REMOTE_HOST"
     [[ -n "${TUNNEL_AI_KEY:-}" ]]        && AI_API_KEY="$TUNNEL_AI_KEY"
     [[ -n "${TUNNEL_AI_PROVIDER:-}" ]]   && AI_PROVIDER="$TUNNEL_AI_PROVIDER"
+
+    # Keychain fallback keeps AI diagnostics working without a plaintext key in tunnel.conf.
+    if [[ -z "$AI_API_KEY" && "$AI_PROVIDER" != "ollama" ]] && command -v security >/dev/null 2>&1; then
+        local keychain_ai_key
+        keychain_ai_key=$(security find-generic-password -a "${USER}" -s "tunnel-ai-api-key" -w 2>/dev/null || true)
+        [[ -n "$keychain_ai_key" ]] && AI_API_KEY="$keychain_ai_key"
+    fi
 
     # Set default AI API URL based on provider
     if [[ -z "$AI_API_URL" ]]; then
@@ -364,8 +371,10 @@ print(json.dumps({
     'contents': [{'parts': [{'text': sys.argv[1]}]}],
     'generationConfig': {'temperature': 0.3, 'maxOutputTokens': 1024}
 }))" "$prompt" 2>/dev/null)
-            response=$(curl -s -X POST \
-                "${AI_API_URL}/${AI_MODEL}:generateContent?key=${AI_API_KEY}" \
+            # printf is a zsh builtin, so the key never appears in curl's arguments
+            response=$(printf 'x-goog-api-key: %s\n' "$AI_API_KEY" | curl -s -X POST \
+                "${AI_API_URL}/${AI_MODEL}:generateContent" \
+                -H @- \
                 -H "Content-Type: application/json" \
                 -d "$body" 2>&1)
             echo "$response" | python3 -c "
@@ -384,10 +393,10 @@ print(json.dumps({
     'messages': [{'role': 'user', 'content': sys.argv[2]}],
     'temperature': 0.3, 'max_tokens': 1024
 }))" "$AI_MODEL" "$prompt" 2>/dev/null)
-            response=$(curl -s -X POST \
+            response=$(printf 'Authorization: Bearer %s\n' "$AI_API_KEY" | curl -s -X POST \
                 "${AI_API_URL}/chat/completions" \
+                -H @- \
                 -H "Content-Type: application/json" \
-                -H "Authorization: Bearer ${AI_API_KEY}" \
                 -d "$body" 2>&1)
             echo "$response" | python3 -c "
 import sys, json
@@ -432,6 +441,7 @@ cmd_diagnose() {
         echo "Setup (choose one):"
         echo "  ${CYAN}1. Environment: export TUNNEL_AI_KEY=\"your-key\"${NC}"
         echo "  ${CYAN}2. Config file: edit ${CONF_FILE}${NC}"
+        echo "  ${CYAN}3. macOS Keychain: security add-generic-password -a \"\$USER\" -s tunnel-ai-api-key -w${NC}"
         echo ""
         echo "Supported providers:"
         echo "  ${BOLD}gemini${NC}   ${DIM}Free tier: 1500 req/day (https://aistudio.google.com/apikey)${NC}"

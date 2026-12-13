@@ -240,6 +240,14 @@ export TUNNEL_AI_KEY=your-api-key
 export TUNNEL_AI_PROVIDER=gemini
 ```
 
+### 把 API Key 存进 macOS 钥匙串
+
+没有设置 `TUNNEL_AI_KEY` 和 `AI_API_KEY` 时，tunnel 会从钥匙串读取 Key，不用写进 `tunnel.conf`：
+
+```bash
+security add-generic-password -a "$USER" -s tunnel-ai-api-key -w   # 运行后按提示输入 Key
+```
+
 ### AI 后端配置详解
 
 #### Gemini（推荐）

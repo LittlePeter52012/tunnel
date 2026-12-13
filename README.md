@@ -224,6 +224,14 @@ export TUNNEL_AI_KEY=your-api-key
 export TUNNEL_AI_PROVIDER=gemini
 ```
 
+### Keep the API key in the macOS Keychain
+
+If neither `TUNNEL_AI_KEY` nor `AI_API_KEY` is set, tunnel reads the key from the Keychain, so it never has to be written to `tunnel.conf`:
+
+```bash
+security add-generic-password -a "$USER" -s tunnel-ai-api-key -w   # prompts for the key
+```
+
 ### AI Backend Setup
 
 <details>
