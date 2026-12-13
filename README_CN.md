@@ -23,7 +23,17 @@
 
 ## 快速开始
 
-### 安装
+环境要求：zsh 和 OpenSSH。macOS 自带；Linux 需要先装 zsh。
+
+### 用 Homebrew 安装
+
+```bash
+brew install LittlePeter52012/tap/tunnel
+```
+
+请用完整名称：Homebrew 官方仓库里的 `tunnel` 是另一个工具。升级用 `brew upgrade LittlePeter52012/tap/tunnel`。
+
+### 从源码安装
 
 ```bash
 git clone https://github.com/LittlePeter52012/tunnel.git
@@ -49,9 +59,9 @@ LAN_PROBE=my-server.local    # 用于检测是否在局域网（mDNS 地址）
 ### 开始使用
 
 ```bash
-tunnel 9119              # 转发端口 9119
-tunnel hermes            # 用服务名转发
-tunnel start hermes      # 后台运行
+tunnel 8888              # 转发端口 8888
+tunnel jupyter           # 用服务名转发
+tunnel start jupyter     # 后台运行
 tunnel scan              # 扫描远端端口
 ```
 
@@ -63,16 +73,16 @@ tunnel 会自动判断你在局域网还是外网，选择对应的 SSH Host：
 
 ```
 # 在家（局域网）
-$ tunnel hermes
+$ tunnel jupyter
 🔍 Detecting network...
 🏠 LAN → my-server
-📡 localhost:9119 → remote:9119
+📡 localhost:8888 → remote:8888
 
 # 在外面（咖啡厅、出差）
-$ tunnel hermes
+$ tunnel jupyter
 🔍 Detecting network...
 🌐 Remote → my-server-remote
-📡 localhost:9119 → remote:9119
+📡 localhost:8888 → remote:8888
 ```
 
 **你不需要关心用哪个 Host，tunnel 帮你判断。**
@@ -109,10 +119,10 @@ RECONNECT_DELAY=3   # 初始延迟（秒），之后指数增长
 不占终端，安静地在后台运行：
 
 ```bash
-tunnel start hermes       # 启动后台隧道
+tunnel start jupyter      # 启动后台隧道
 tunnel start 8080 3000    # 多端口同时后台
-tunnel stop hermes        # 停止
-tunnel restart hermes     # 重启
+tunnel stop jupyter       # 停止
+tunnel restart jupyter    # 重启
 tunnel status             # 查看状态
 ```
 
@@ -120,7 +130,7 @@ tunnel status             # 查看状态
 ```
 Active Tunnels:
 
-  ● hermes (9119)  PID: 54321 [daemon]
+  ● jupyter (8888)  PID: 54321 [daemon]
   ● 8080           PID: 54322 [daemon]
 ```
 
@@ -137,7 +147,7 @@ $ tunnel scan
   ────────  ────────────────────  ──────────
   3000     (unregistered)       ○ available
   8080     (unregistered)       ○ available
-  9119     hermes               ● tunneled
+  8888     jupyter              ● tunneled
 
 Found 3 listening port(s). Use 'tunnel <port>' to connect.
 ```
@@ -147,7 +157,7 @@ Found 3 listening port(s). Use 'tunnel <port>' to connect.
 连不上？让 AI 帮你分析原因：
 
 ```bash
-tunnel diagnose 9119
+tunnel diagnose 8888
 ```
 
 tunnel 会自动收集诊断信息（系统环境、SSH 配置、网络检测、端口状态、连接测试、最近日志），发给 AI 分析，给出：
@@ -170,14 +180,13 @@ tunnel 会自动收集诊断信息（系统环境、SSH 配置、网络检测、
 给端口起名字，告别记数字：
 
 ```bash
-tunnel add hermes 9119     # 注册
-tunnel add jupyter 8888
+tunnel add jupyter 8888    # 注册
 tunnel add grafana 3000
 
-tunnel hermes              # 用名字访问
-tunnel hermes jupyter      # 同时转发多个
+tunnel jupyter             # 用名字访问
+tunnel jupyter grafana     # 同时转发多个
 tunnel list                # 查看所有服务
-tunnel remove hermes       # 移除
+tunnel remove jupyter      # 移除
 ```
 
 ## 完整命令列表
@@ -285,10 +294,10 @@ AI_MODEL=your-model
 A: 确保 `LAN_PROBE` 设置正确（通常是你服务器的 mDNS 地址，如 `xxx.local`）。如果 ICMP 被防火墙拦截，tunnel 会自动改用 TCP 探测。
 
 **Q: 可以同时转发多个端口吗？**
-A: 可以：`tunnel 8080 3000 9119` 或 `tunnel hermes jupyter grafana`。
+A: 可以：`tunnel 8080 3000 8888` 或 `tunnel jupyter grafana`。
 
 **Q: 后台模式和前台模式有什么区别？**
-A: 前台（`tunnel hermes`）占终端，Ctrl+C 关闭。后台（`tunnel start hermes`）不占终端，用 `tunnel stop` 关闭。
+A: 前台（`tunnel jupyter`）占终端，Ctrl+C 关闭。后台（`tunnel start jupyter`）不占终端，用 `tunnel stop` 关闭。
 
 **Q: 支持 Linux 吗？**
 A: 基本支持（需要 zsh）。部分功能（如 `sw_vers`）在 Linux 上会自动降级。

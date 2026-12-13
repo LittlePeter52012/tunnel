@@ -23,7 +23,17 @@ You have a remote server. You need to access services running on it (dashboards,
 
 ## Quick Start
 
-### Install
+Requirements: zsh and OpenSSH. macOS has both; on Linux, install zsh first.
+
+### Install with Homebrew
+
+```bash
+brew install LittlePeter52012/tap/tunnel
+```
+
+Use the full name: Homebrew's own `tunnel` formula is a different tool. Upgrade with `brew upgrade LittlePeter52012/tap/tunnel`.
+
+### Install from source
 
 ```bash
 git clone https://github.com/LittlePeter52012/tunnel.git
@@ -45,9 +55,9 @@ tunnel config
 ### Use
 
 ```bash
-tunnel 9119              # Forward port 9119
-tunnel hermes            # Forward by service name
-tunnel start hermes      # Run in background
+tunnel 8888              # Forward port 8888
+tunnel jupyter           # Forward by service name
+tunnel start jupyter     # Run in background
 tunnel scan              # Discover remote ports
 ```
 
@@ -58,15 +68,15 @@ tunnel scan              # Discover remote ports
 tunnel detects whether you're on LAN or remote, and picks the right SSH host automatically.
 
 ```
-$ tunnel hermes
+$ tunnel jupyter
 🔍 Detecting network...
 🏠 LAN → my-server                    # On LAN
-📡 localhost:9119 → remote:9119
+📡 localhost:8888 → remote:8888
 
-$ tunnel hermes
+$ tunnel jupyter
 🔍 Detecting network...
 🌐 Remote → my-server-remote           # Away from home
-📡 localhost:9119 → remote:9119
+📡 localhost:8888 → remote:8888
 ```
 
 No other SSH tunnel tool does this.
@@ -98,10 +108,10 @@ Configurable via `RECONNECT`, `RECONNECT_MAX`, `RECONNECT_DELAY`.
 Run tunnels in the background without occupying a terminal:
 
 ```bash
-tunnel start hermes       # Start daemon
+tunnel start jupyter      # Start daemon
 tunnel start 8080 3000    # Multiple ports
-tunnel stop hermes        # Stop
-tunnel restart hermes     # Restart
+tunnel stop jupyter       # Stop
+tunnel restart jupyter    # Restart
 tunnel status             # Check status
 ```
 
@@ -118,7 +128,7 @@ $ tunnel scan
   ────────  ────────────────────  ──────────
   3000     (unregistered)       ○ available
   8080     (unregistered)       ○ available
-  9119     hermes               ● tunneled
+  8888     jupyter              ● tunneled
 
 Found 3 listening port(s). Use 'tunnel <port>' to connect.
 ```
@@ -128,14 +138,14 @@ Found 3 listening port(s). Use 'tunnel <port>' to connect.
 When things go wrong, let AI analyze your connection:
 
 ```bash
-$ tunnel diagnose 9119
+$ tunnel diagnose 8888
 🧠 Running AI diagnostics (gemini)...
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🧠 AI Diagnosis
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-1. Root Cause: Remote port 9119 is not listening...
+1. Root Cause: Remote port 8888 is not listening...
 2. Fix: SSH to server and check the service...
 3. Prevention: Use tunnel scan to verify before connecting
 ```
@@ -154,12 +164,11 @@ Supports multiple AI backends:
 Name your ports for easy access:
 
 ```bash
-tunnel add hermes 9119
 tunnel add jupyter 8888
 tunnel add grafana 3000
 
-tunnel hermes              # Instead of tunnel 9119
-tunnel hermes jupyter      # Forward multiple
+tunnel jupyter             # Instead of tunnel 8888
+tunnel jupyter grafana     # Forward multiple
 ```
 
 ## Usage
